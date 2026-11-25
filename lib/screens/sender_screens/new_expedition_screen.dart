@@ -90,9 +90,17 @@ class _NewExpeditionScreenState extends State<NewExpeditionScreen> {
   bool isFragile = false;
 
   void setSenderRole(String role) {
+    UserBase user = Provider.of<AppState>(context, listen: false).user;
     setState(() {
       userRole = role;
     });
+    if(role == "recipient"){
+      setState(() {
+        recipientName = user.name;
+        recipientPhone = user.phone;
+        recipientEmail = user.email;
+      });
+    }
   }
 
   void changePage() {
@@ -283,8 +291,6 @@ class _NewExpeditionScreenState extends State<NewExpeditionScreen> {
   }
 
   int savePackage() {
-    print("seaeada");
-    print(nameArticle);
     if(nameArticle.isEmpty){
       popUpValidation(
           AppLocalizations.of(context).translate("name"),
@@ -464,6 +470,312 @@ class _NewExpeditionScreenState extends State<NewExpeditionScreen> {
       )
     ];
 
+    void submissionHandling(){
+      print(step);
+      print(userRole);
+      if (step == 1 && userRole == "recipient") {
+        if(senderName.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("name"),
+              context
+          );
+          return;
+        }
+        if(senderEmail.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("email"),
+              context
+          );
+          return;
+        }
+        final emailRegex = RegExp(
+          r'^[\w\.-]+@[\w\.-]+\.\w+$',
+        );
+
+        if (!emailRegex.hasMatch(senderEmail)) {
+          popUpValidation(
+              AppLocalizations.of(context).translate("emailInvalid"),
+              context
+          );
+          return;
+        }
+
+        if (senderPhone.isEmpty) {
+          popUpValidation(
+              AppLocalizations.of(context).translate("phone"),
+              context
+          );
+          return;
+        }
+        final phoneRegex = RegExp(r'^\+?[0-9]{10,15}$');
+        if (!phoneRegex.hasMatch(senderPhone)) {
+          popUpValidation(
+              AppLocalizations.of(context).translate("phoneInvalid"),
+              context
+          );
+          return;
+        }
+        if(selectedNumber == null || selectedNumber!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("civicNumber"),
+              context
+          );
+          return;
+        }
+        if(selectedStreet == null || selectedStreet!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("street"),
+              context
+          );
+          return;
+        }
+        if(selectedCity == null || selectedCity!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("city"),
+              context
+          );
+          return;
+        }
+        if(selectedPostalCode == null || selectedPostalCode!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("postalCode"),
+              context
+          );
+          return;
+        }
+        if(selectedProvince == null || selectedProvince!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("province"),
+              context
+          );
+          return;
+        }
+      }
+      if(step == 1 && userRole == "sender"){
+        if(selectedNumber == null || selectedNumber!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("civicNumber"),
+              context
+          );
+          return;
+        }
+        if(selectedStreet == null || selectedStreet!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("street"),
+              context
+          );
+          return;
+        }
+        if(selectedCity == null || selectedCity!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("city"),
+              context
+          );
+          return;
+        }
+        if(selectedPostalCode == null || selectedPostalCode!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("postalCode"),
+              context
+          );
+          return;
+        }
+        if(selectedProvince == null || selectedProvince!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("province"),
+              context
+          );
+          return;
+        }
+      }
+      if (step == 2 && userRole == "recipient"){
+        print(selectedDestinationCity);
+        if(selectedDestinationCity == null || selectedDestinationCity!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("city"),
+              context
+          );
+          return;
+        }
+        if(selectedDestinationStreet == null || selectedDestinationStreet!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("street"),
+              context
+          );
+          return;
+        }
+        if(selectedDestinationProvince == null || selectedDestinationProvince!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("province"),
+              context
+          );
+          return;
+        }
+        if(selectedDestinationPostalCode == null || selectedDestinationPostalCode!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("postalCode"),
+              context
+          );
+          return;
+        }
+        if(selectedDestinationNumber == null || selectedDestinationNumber!.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("civicNumber"),
+              context
+          );
+          return;
+        }
+      }
+      if (step == 2) {
+        if(recipientName.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("name"),
+              context
+          );
+          return;
+        }
+        if(recipientPhone.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("phone"),
+              context
+          );
+          return;
+        }
+        if(recipientEmail.isEmpty){
+          popUpValidation(
+              AppLocalizations.of(context).translate("email"),
+              context
+          );
+          return;
+        }
+        final emailRegex = RegExp(
+          r'^[\w\.-]+@[\w\.-]+\.\w+$',
+        );
+
+        if (!emailRegex.hasMatch(recipientEmail)) {
+          popUpValidation(
+              AppLocalizations.of(context).translate("emailInvalid"),
+              context
+          );
+          return;
+        }
+
+        if (recipientPhone.isEmpty) {
+          popUpValidation(
+              AppLocalizations.of(context).translate("phone"),
+              context
+          );
+          return;
+        }
+        final phoneRegex = RegExp(r'^\+?[0-9]{10,15}$');
+        if (!phoneRegex.hasMatch(recipientPhone)) {
+          popUpValidation(
+              AppLocalizations.of(context).translate("phoneInvalid"),
+              context
+          );
+          return;
+        }
+
+
+      }
+      if(step == 2 && userRole == "recipient"){
+
+      }
+      if(step == 3){
+        if(offer == 0){
+          popUpValidation(
+              AppLocalizations.of(context).translate("offer"),
+              context
+          );
+          return;
+        }
+      }
+      if (step == 5) {
+        if(savePackage() == 0){
+          return;
+        };
+      }
+      if (step == 9) {
+        var uuid = Uuid();
+        String expeditionId = 'E${uuid.v4().substring(0, 8)}';
+        String addressId = 'A${uuid.v4().substring(0, 8)}';
+        String addressId2 = 'A${uuid.v4().substring(0, 8)}';
+        AddressModel retireAddress = AddressModel(
+            addressId,
+            selectedStreet!,
+            int.parse(selectedNumber!),
+            selectedCity!,
+            selectedProvince!,
+            int.parse(selectedPostalCode!));
+        AddressModel destinationAddress = AddressModel(
+            addressId2,
+            selectedDestinationStreet!,
+            int.parse(selectedDestinationNumber!),
+            selectedDestinationCity!,
+            selectedDestinationProvince!,
+            int.parse(selectedDestinationPostalCode!));
+
+        ExpeditionModel expedition = ExpeditionModel(
+          dateFormat(DateTime.now()),
+          expeditionId,
+          articles,
+          true,
+          'equipment',
+          retireAddress,
+          destinationAddress,
+          offer,
+          OwnerExModel(
+            user.id,
+            user.name,
+            user.email,
+            user.phone,
+            user.token,
+            user.userView,
+            user.profileImage,
+            fiscalCode: (user is PhysicPerson)
+                ? user.fiscalCode
+                : null,
+            vatNumber:
+            (user is LegalPerson) ? user.vatNumber : null,
+          ),
+          false,
+          false,
+          false,
+          false,
+          userRole,
+          UserExpeditionType(
+              'recipient',
+              userRole == 'recipient'
+                  ? '${user.name} ${user.lastName}'
+                  : recipientName,
+              userRole == 'recipient'
+                  ? user.email
+                  : recipientEmail,
+              userRole == 'recipient'
+                  ? user.phone
+                  : recipientPhone),
+          UserExpeditionType(
+              'sender',
+              userRole == 'sender'
+                  ? '${user.name} ${user.lastName}'
+                  : recipientName,
+              userRole == 'sender'
+                  ? user.email
+                  : recipientEmail,
+              userRole == 'sender'
+                  ? user.phone
+                  : recipientPhone),
+        );
+        Provider.of<AppState>(context, listen: false)
+            .addNewExpedition(expedition);
+      }
+      if (step == 10) {
+        Navigator.popUntil(context, (route) => route.isFirst);
+        return;
+      }
+      changePage();
+    }
+
     return LuckyWayLayout(
         isNavigate: true,
         hidePadding: (step == 8 || step == 10) ? true : null,
@@ -482,218 +794,7 @@ class _NewExpeditionScreenState extends State<NewExpeditionScreen> {
                     .translate(step == 9 ? "publishExpedition" : "goOn"),
                 backgroundColor: Colors.black,
                 textStyle: whiteText14w700,
-                onPressed: () {
-                  if(step == 1){
-                    if(userRole == "sender"){
-                      if(selectedCity != null && selectedCity!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("city"),
-                            context
-                        );
-                      }
-                      if(selectedStreet != null && selectedStreet!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("street"),
-                            context
-                        );
-                      }
-                      if(selectedNumber != null && selectedNumber!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("number"),
-                            context
-                        );
-                      }
-                      if(selectedProvince != null && selectedProvince!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("province"),
-                            context
-                        );
-                      }
-                      if(selectedPostalCode != null && selectedPostalCode!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("postalCode"),
-                            context
-                        );
-                      }
-                    } else {
-                      if(selectedDestinationCity != null && selectedDestinationCity!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("city"),
-                            context
-                        );
-                      }
-                      if(selectedDestinationStreet != null && selectedDestinationStreet!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("street"),
-                            context
-                        );
-                      }
-                      if(selectedDestinationNumber != null && selectedDestinationNumber!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("number"),
-                            context
-                        );
-                      }
-                      if(selectedDestinationProvince != null && selectedDestinationProvince!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("province"),
-                            context
-                        );
-                      }
-                      if(selectedDestinationPostalCode != null && selectedDestinationPostalCode!.isEmpty){
-                        popUpValidation(
-                            AppLocalizations.of(context).translate("postalCode"),
-                            context
-                        );
-                      }
-                    }
-                  }
-                  if (step == 2) {
-                    if(recipientName.isEmpty){
-                      popUpValidation(
-                          AppLocalizations.of(context).translate("name"),
-                          context
-                      );
-                      return;
-                    }
-                    if(recipientPhone.isEmpty){
-                      popUpValidation(
-                          AppLocalizations.of(context).translate("phone"),
-                          context
-                      );
-                      return;
-                    }
-                    if(recipientEmail.isEmpty){
-                      popUpValidation(
-                          AppLocalizations.of(context).translate("email"),
-                          context
-                      );
-                      return;
-                    }
-                    final emailRegex = RegExp(
-                      r'^[\w\.-]+@[\w\.-]+\.\w+$',
-                    );
-
-                    if (!emailRegex.hasMatch(recipientEmail)) {
-                      popUpValidation(
-                          AppLocalizations.of(context).translate("emailInvalid"),
-                          context
-                      );
-                      return;
-                    }
-
-                    if (recipientPhone.isEmpty) {
-                      popUpValidation(
-                          AppLocalizations.of(context).translate("phone"),
-                          context
-                      );
-                      return;
-                    }
-                    final phoneRegex = RegExp(r'^\+?[0-9]{10,15}$');
-                    if (!phoneRegex.hasMatch(recipientPhone)) {
-                      popUpValidation(
-                          AppLocalizations.of(context).translate("phoneInvalid"),
-                          context
-                      );
-                      return;
-                    }
-
-
-                  }
-                  if(step == 3){
-                    if(offer == 0){
-                      popUpValidation(
-                          AppLocalizations.of(context).translate("offer"),
-                          context
-                      );
-                      return;
-                    }
-                  }
-                  if (step == 5) {
-                    if(savePackage() == 0){
-                      return;
-                    };
-                  }
-                  if (step == 9) {
-                    var uuid = Uuid();
-                    String expeditionId = 'E${uuid.v4().substring(0, 8)}';
-                    String addressId = 'A${uuid.v4().substring(0, 8)}';
-                    String addressId2 = 'A${uuid.v4().substring(0, 8)}';
-                    AddressModel retireAddress = AddressModel(
-                        addressId,
-                        selectedStreet!,
-                        int.parse(selectedNumber!),
-                        selectedCity!,
-                        selectedProvince!,
-                        int.parse(selectedPostalCode!));
-                    AddressModel destinationAddress = AddressModel(
-                        addressId2,
-                        selectedDestinationStreet!,
-                        int.parse(selectedDestinationNumber!),
-                        selectedDestinationCity!,
-                        selectedDestinationProvince!,
-                        int.parse(selectedDestinationPostalCode!));
-
-                    ExpeditionModel expedition = ExpeditionModel(
-                      dateFormat(DateTime.now()),
-                      expeditionId,
-                      articles,
-                      true,
-                      'equipment',
-                      retireAddress,
-                      destinationAddress,
-                      offer,
-                      OwnerExModel(
-                        user.id,
-                        user.name,
-                        user.email,
-                        user.phone,
-                        user.token,
-                        user.userView,
-                        user.profileImage,
-                        fiscalCode: (user is PhysicPerson)
-                            ? user.fiscalCode
-                            : null,
-                        vatNumber:
-                        (user is LegalPerson) ? user.vatNumber : null,
-                      ),
-                      false,
-                      false,
-                      false,
-                      false,
-                      userRole,
-                      UserExpeditionType(
-                          'recipient',
-                          userRole == 'recipient'
-                              ? '${user.name} ${user.lastName}'
-                              : recipientName,
-                          userRole == 'recipient'
-                              ? user.email
-                              : recipientEmail,
-                          userRole == 'recipient'
-                              ? user.phone
-                              : recipientPhone),
-                      UserExpeditionType(
-                          'sender',
-                          userRole == 'sender'
-                              ? '${user.name} ${user.lastName}'
-                              : recipientName,
-                          userRole == 'sender'
-                              ? user.email
-                              : recipientEmail,
-                          userRole == 'sender'
-                              ? user.phone
-                              : recipientPhone),
-                    );
-                    Provider.of<AppState>(context, listen: false)
-                        .addNewExpedition(expedition);
-                  }
-                  if (step == 10) {
-                    Navigator.popUntil(context, (route) => route.isFirst);
-                    return;
-                  }
-                  changePage();
-                }),
+                onPressed: submissionHandling),
           ],
         )
             : SizedBox(),
